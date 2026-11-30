@@ -9,8 +9,8 @@
     header { background: #161b22; padding: 15px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 1px solid #30363d; gap: 15px; position: sticky; top: 0; z-index: 1000; }
     h1 { color: #ff4500; margin: 0; font-size: 20px; cursor: pointer; }
     nav { display: flex; gap: 15px; flex-wrap: wrap; align-items: center; }
-    nav a { color: #c9d1d9; text-decoration: none; font-size: 13px; font-weight: bold; transition: color 0.2s; }
-    nav a:hover { color: #ff4500; }
+    nav a { color: #c9d1d9; text-decoration: none; font-size: 13px; font-weight: bold; transition: color 0.2s; padding: 4px 8px; border-radius: 5px; }
+    nav a:hover, nav a.active-nav { color: #ff4500; background: rgba(255, 69, 0, 0.12); }
 
     /* Barra de Búsqueda estilo Cuevana */
     .search-box { display: flex; align-items: center; background: #0d0f12; border: 1px solid #30363d; border-radius: 20px; padding: 5px 15px; width: 260px; transition: border-color 0.2s; }
@@ -19,7 +19,8 @@
     .search-box span { color: #8b949e; font-size: 16px; cursor: pointer; }
 
     .container { max-width: 1200px; margin: 20px auto; padding: 0 15px; }
-    .section-title { color: #ff4500; border-bottom: 2px solid #30363d; padding-bottom: 8px; margin-top: 35px; font-size: 20px; text-transform: uppercase; letter-spacing: 1px; }
+    .section-title { color: #ff4500; border-bottom: 2px solid #30363d; padding-bottom: 8px; margin-top: 25px; font-size: 20px; text-transform: uppercase; letter-spacing: 1px; }
+    .section-title:first-child { margin-top: 0; }
 
     /* Parrilla de Contenido */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; margin-top: 15px; }
@@ -36,8 +37,8 @@
 <body>
 
 <header>
-  <h1 onclick="window.location.reload()">ॐ GOLDEN CROW TV</h1>
-  
+  <h1 onclick="seleccionarCategoria('todas')">ॐ GOLDEN CROW TV</h1>
+
   <!-- Buscador Estilo Cuevana -->
   <div class="search-box">
     <input type="text" id="searchInput" placeholder="Buscar películas y series..." oninput="filtrarCatalogo()">
@@ -45,11 +46,11 @@
   </div>
 
   <nav>
-    <a href="index.html">Inicio</a>
-    <a href="#peliculas">Películas</a>
-    <a href="#series">Series</a>
-    <a href="#anime">Anime</a>
-    <a href="#telenovelas">Telenovelas</a>
+    <a href="#inicio" id="nav-todas" class="active-nav" onclick="seleccionarCategoria('todas'); return false;">Inicio</a>
+    <a href="#peliculas" id="nav-peliculas" onclick="seleccionarCategoria('peliculas'); return false;">Películas</a>
+    <a href="#series" id="nav-series" onclick="seleccionarCategoria('series'); return false;">Series</a>
+    <a href="#anime" id="nav-anime" onclick="seleccionarCategoria('anime'); return false;">Anime</a>
+    <a href="#telenovelas" id="nav-telenovelas" onclick="seleccionarCategoria('telenovelas'); return false;">Telenovelas</a>
     <a href="clan.html">Únete al Clan</a>
   </nav>
 </header>
@@ -60,6 +61,7 @@
 
 <script>
   let todosLosHubs = [];
+  let categoriaActiva = 'todas';
 
   async function cargarInicio() {
     const container = document.getElementById('mainContainer');
@@ -74,21 +76,53 @@
         return;
       }
 
-      renderizarCategorias(todosLosHubs);
+      const hashCat = window.location.hash.replace('#', '').toLowerCase();
+      const validas = ['peliculas', 'series', 'anime', 'telenovelas'];
+      categoriaActiva = validas.includes(hashCat) ? hashCat : 'todas';
+
+      actualizarMenuActivo();
+      renderizarCategorias(todosLosHubs, categoriaActiva);
 
     } catch (e) {
       container.innerHTML = '<div class="loading" style="color:#ff4d4d;">Error al conectar con el catálogo en GitHub.</div>';
     }
   }
 
-  function renderizarCategorias(hubs) {
+  function actualizarMenuActivo() {
+    const ids = ['todas', 'peliculas', 'series', 'anime', 'telenovelas'];
+    ids.forEach(id => {
+      const link = document.getElementById('nav-' + id);
+      if (link) {
+        link.classList.toggle('active-nav', id === categoriaActiva);
+      }
+    });
+  }
+
+  function seleccionarCategoria(cat) {
+    categoriaActiva = cat;
+    document.getElementById('searchInput').value = '';
+    actualizarMenuActivo();
+    renderizarCategorias(todosLosHubs, categoriaActiva);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderizarCategorias(hubs, filtroCat = 'todas') {
     const container = document.getElementById('mainContainer');
-    const categorias = ['peliculas', 'series', 'anime', 'telenovelas'];
-    const nombresCat = { peliculas: 'Películas', series: 'Series', anime: 'Anime', telenovelas: 'Telenovelas' };
+    const todasCategorias = ['peliculas', 'series', 'anime', 'telenovelas'];
+    const nombresCat = {
+      peliculas: 'Películas',
+      series: 'Series',
+      anime: 'Anime',
+      telenovelas: 'Telenovelas'
+    };
+
+    const categoriasAMostrar = filtroCat === 'todas'
+      ? todasCategorias
+      : todasCategorias.filter(c => c === filtroCat);
 
     let html = '';
 
-    categorias.forEach(cat => {
+    categoriasAMostrar.forEach(cat => {
       const items = hubs.filter(h => (h.category || '').toLowerCase() === cat);
       if (items.length > 0) {
         html += `<div id="${cat}" class="section-title">${nombresCat[cat]}</div>`;
@@ -109,7 +143,8 @@
     });
 
     if (html === '') {
-      html = '<div class="loading">No se encontraron resultados con ese criterio.</div>';
+      const etiqueta = nombresCat[filtroCat] || 'esta categoría';
+      html = `<div class="loading">No hay contenido publicado en ${etiqueta} por el momento.</div>`;
     }
 
     container.innerHTML = html;
@@ -118,17 +153,23 @@
   function filtrarCatalogo() {
     const query = document.getElementById('searchInput').value.toLowerCase().trim();
     if (!query) {
-      renderizarCategorias(todosLosHubs);
+      renderizarCategorias(todosLosHubs, categoriaActiva);
       return;
     }
 
-    const filtrados = todosLosHubs.filter(h => h.title.toLowerCase().includes(query));
+    const filtrados = todosLosHubs.filter(h => {
+      const coincideTitulo = (h.title || '').toLowerCase().includes(query);
+      const coincideCat = categoriaActiva === 'todas' || (h.category || '').toLowerCase() === categoriaActiva;
+      return coincideTitulo && coincideCat;
+    });
+
     const container = document.getElementById('mainContainer');
 
     let html = `<div class="section-title">Resultados de búsqueda ("${query}")</div>`;
     if (filtrados.length > 0) {
       html += `<div class="grid">`;
       filtrados.forEach(h => {
+        const catKey = (h.category || '').toLowerCase();
         html += `
           <a href="hub.html?id=${h.id}" class="card">
             <img src="${h.poster || 'https://via.placeholder.com/150x210'}" alt="${h.title}">
@@ -141,7 +182,7 @@
       });
       html += `</div>`;
     } else {
-      html = `<div class="loading">No se encontró ninguna película o serie con ese nombre.</div>`;
+      html = `<div class="loading">No se encontró ningún contenido con ese nombre.</div>`;
     }
 
     container.innerHTML = html;
