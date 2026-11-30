@@ -1,343 +1,188 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GOLDEN CROW TV - Reproductor</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reproductor - ॐ GOLDEN CROW TV</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: #0d0f12; color: #fff; padding: 15px; }
+    header { max-width: 900px; margin: 0 auto 20px auto; background: #161b22; padding: 15px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-radius: 10px; border: 1px solid #30363d; gap: 10px; }
+    h1 { color: #ff4500; font-size: 20px; cursor: pointer; }
+    nav { display: flex; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #c9d1d9; text-decoration: none; font-size: 13px; font-weight: bold; }
+    nav a:hover { color: #ff4500; }
 
-        body {
-            background-color: #0d0d14;
-            color: #e1e1e6;
-            padding: 15px;
-        }
+    .container { max-width: 900px; margin: 0 auto; }
+    .video-info-header { margin-bottom: 12px; }
+    .video-title { font-size: 20px; color: #ff4500; font-weight: bold; }
+    .video-subtitle { font-size: 14px; color: #c9d1d9; margin-top: 4px; }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
+    .player-box {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #30363d;
+    }
+    .player-box iframe, .player-box video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
 
-        /* Encabezado */
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
+    .nav-buttons { display: flex; justify-content: center; gap: 15px; margin: 15px 0; flex-wrap: wrap; }
+    .btn-nav {
+      background: #ff4500; color: #fff; padding: 10px 22px; border-radius: 6px;
+      font-size: 14px; font-weight: bold; text-decoration: none; display: inline-block;
+    }
+    .btn-nav:hover { background: #e03e00; }
+    .btn-nav.secondary { background: #21262d; border: 1px solid #30363d; }
+    .btn-nav.disabled { background: #21262d; color: #6e7681; pointer-events: none; }
 
-        .header h1 {
-            color: #ff6b00;
-            font-size: 20px;
-            font-weight: bold;
-        }
+    .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 15px; margin-bottom: 15px; }
+    .card-header {
+      background: #21262d; color: #f0f6fc; padding: 10px 12px;
+      font-size: 14px; font-weight: bold; border-radius: 6px; margin-bottom: 12px;
+    }
+    .sinopsis-text { font-size: 13px; color: #b8c0c8; line-height: 1.5; }
 
-        .btn-volver {
-            color: #a0a0b8;
-            text-decoration: none;
-            font-size: 13px;
-            background: #161622;
-            padding: 6px 12px;
-            border-radius: 6px;
-            border: 1px solid #28283d;
-        }
-
-        /* Título del Video */
-        .video-info-header {
-            margin-bottom: 12px;
-        }
-
-        .video-title {
-            font-size: 18px;
-            color: #ffffff;
-            font-weight: bold;
-        }
-
-        .video-subtitle {
-            font-size: 13px;
-            color: #a0a0b8;
-            margin-top: 3px;
-        }
-
-        /* Contenedor del Iframe / Video */
-        .player-box {
-            position: relative;
-            width: 100%;
-            padding-top: 56.25%; /* 16:9 Aspect Ratio */
-            background: #000;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid #28283d;
-        }
-
-        .player-box iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        /* Botones Anterior / Siguiente estilo La Cartoons */
-        .nav-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin: 15px 0;
-        }
-
-        .btn-nav {
-            background: #ff6b00;
-            color: #ffffff;
-            border: none;
-            padding: 10px 24px;
-            border-radius: 6px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            transition: background 0.2s;
-        }
-
-        .btn-nav:hover {
-            background: #e05e00;
-        }
-
-        .btn-nav.disabled {
-            background: #28283d;
-            color: #666;
-            cursor: not-allowed;
-            pointer-events: none;
-        }
-
-        /* Tarjetas de Contenido */
-        .card {
-            background: #161622;
-            border: 1px solid #28283d;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 15px;
-        }
-
-        .card-header {
-            background: #212133;
-            color: #e1e1e6;
-            padding: 10px 12px;
-            font-size: 14px;
-            font-weight: bold;
-            border-radius: 6px 6px 0 0;
-            margin: -15px -15px 12px -15px;
-            border-bottom: 1px solid #28283d;
-        }
-
-        .sinopsis-text {
-            font-size: 13px;
-            color: #b8b8c8;
-            line-height: 1.5;
-        }
-
-        /* Acordeón / Acoplador de Temporada */
-        .season-btn {
-            width: 100%;
-            background: #ff6b00;
-            color: #ffffff;
-            border: none;
-            padding: 12px 15px;
-            font-size: 14px;
-            font-weight: bold;
-            text-align: left;
-            border-radius: 6px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        /* Lista Vertical de Episodios */
-        .episodes-list {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .episode-item {
-            display: block;
-            padding: 12px 15px;
-            background: #0f0f17;
-            border: 1px solid #28283d;
-            border-radius: 6px;
-            color: #d1d1e0;
-            text-decoration: none;
-            font-size: 13px;
-            transition: background 0.2s, border-color 0.2s;
-        }
-
-        .episode-item:hover {
-            background: #1a1a29;
-            border-color: #ff6b00;
-        }
-
-        .episode-item.active {
-            border: 1px solid #ff6b00;
-            color: #ff6b00;
-            background: #241408;
-            font-weight: bold;
-        }
-    </style>
+    .season-bar {
+      background: #ff4500; color: #fff; padding: 11px 14px;
+      font-size: 14px; font-weight: bold; border-radius: 6px; margin-bottom: 10px;
+    }
+    .episodes-list { display: flex; flex-direction: column; gap: 6px; }
+    .episode-item {
+      display: block; padding: 11px 14px; background: #0d1117;
+      border: 1px solid #30363d; border-radius: 6px; color: #c9d1d9;
+      text-decoration: none; font-size: 13px;
+    }
+    .episode-item:hover { border-color: #ff4500; color: #fff; }
+    .episode-item.active { border-color: #ff4500; background: #2b140b; color: #ff6b2b; font-weight: bold; }
+    .loading { text-align: center; color: #8b949e; padding: 30px; }
+  </style>
 </head>
 <body>
 
-<div class="container">
+<header>
+  <h1 onclick="window.location.href='index.html'">ॐ GOLDEN CROW TV</h1>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="index.html#peliculas">Películas</a>
+    <a href="index.html#series">Series</a>
+    <a href="index.html#anime">Anime</a>
+    <a href="index.html#telenovelas">Telenovelas</a>
+    <a href="clan.html">Únete al Clan</a>
+  </nav>
+</header>
 
-    <!-- ENCABEZADO -->
-    <div class="header">
-        <h1>ॐ GOLDEN CROW TV</h1>
-        <a href="index.html" class="btn-volver">← Volver al inicio</a>
-    </div>
-
-    <!-- TÍTULO DE LA SERIE Y CAPÍTULO -->
-    <div class="video-info-header">
-        <div class="video-title" id="txtSerieTitulo">Cargando serie...</div>
-        <div class="video-subtitle" id="txtCapituloSub">Cargando capítulo...</div>
-    </div>
-
-    <!-- REPRODUCTOR DE VIDEO -->
-    <div class="player-box" id="playerContainer">
-        <!-- El iframe se inyecta dinámicamente -->
-    </div>
-
-    <!-- BOTONES ANTERIOR / SIGUIENTE -->
-    <div class="nav-buttons">
-        <a href="#" id="btnAnterior" class="btn-nav">Anterior</a>
-        <a href="#" id="btnSiguiente" class="btn-nav">Siguiente</a>
-    </div>
-
-    <!-- RESEÑA DEL EPISODIO -->
-    <div class="card">
-        <div class="card-header">Reseña del episodio</div>
-        <p class="sinopsis-text" id="txtSinopsisCap">Sinopsis no disponible para este capítulo.</p>
-    </div>
-
-    <!-- LISTA VERTICAL DE EPISODIOS -->
-    <div class="card">
-        <div class="card-header">Episodios</div>
-        
-        <!-- Botón / Desplegable de Temporada -->
-        <button class="season-btn" id="btnTemporadaHeader">
-            <span id="txtTemporadaNombre">▼ Temporada 1</span>
-        </button>
-
-        <!-- Lista de capítulos -->
-        <div class="episodes-list" id="contenedorEpisodios">
-            <!-- Se inyectan dinámicamente -->
-        </div>
-    </div>
-
+<div class="container" id="playerApp">
+  <div class="loading">Cargando episodio desde el catálogo...</div>
 </div>
 
 <script>
-    let baseDatos = { hubs: [], capitulos: [] };
+  function extraerSrcIframe(valor) {
+    if (!valor) return '';
+    const texto = String(valor).trim();
+    const match = texto.match(/src=["']([^"']+)["']/i);
+    return match ? match[1] : texto;
+  }
 
-    window.onload = function() {
-        // Cargar Base de datos
-        const dataGuardada = localStorage.getItem('gc_tv_database') || localStorage.getItem('golden_crow_db');
-        if (dataGuardada) {
-            try { baseDatos = JSON.parse(dataGuardada); } catch(e){}
-        }
+  async function iniciarReproductor() {
+    const app = document.getElementById('playerApp');
+    const params = new URLSearchParams(window.location.search);
+    const hubId = params.get('id');
+    const tempNum = parseInt(params.get('s'), 10) || 1;
+    const epNum = parseInt(params.get('e'), 10) || 1;
 
-        // Obtener parámetros de la URL (?hub=one-punch-man&temp=3&cap=1)
-        const params = new URLSearchParams(window.location.search);
-        const hubId = params.get('hub') || (baseDatos.hubs[0] ? baseDatos.hubs[0].id : '');
-        const tempNum = parseInt(params.get('temp')) || 1;
-        const capNum = parseInt(params.get('cap')) || 1;
-
-        cargarReproductor(hubId, tempNum, capNum);
-    };
-
-    function cargarReproductor(hubId, tempNum, capNum) {
-        const hub = baseDatos.hubs.find(h => h.id === hubId);
-        
-        // Obtener los capítulos de la misma serie y temporada
-        const capitulosSerie = baseDatos.capitulos
-            .filter(c => c.hubId === hubId && (c.temporada || 1) === tempNum)
-            .sort((a, b) => (a.capitulo || 1) - (b.capitulo || 1));
-
-        // Buscar el capítulo actual
-        let capActual = capitulosSerie.find(c => (c.capitulo || 1) === capNum);
-        if (!capActual && capitulosSerie.length > 0) capActual = capitulosSerie[0];
-
-        // 1. Inyectar Títulos
-        document.getElementById('txtSerieTitulo').textContent = hub ? hub.titulo : "Golden Crow TV";
-        document.getElementById('txtCapituloSub').textContent = capActual 
-            ? `Episodio ${capActual.capitulo} de la temporada ${tempNum}: ${capActual.titulo}` 
-            : `Capítulo ${capNum}`;
-
-        // 2. Inyectar Iframe / Player
-        const container = document.getElementById('playerContainer');
-        if (capActual && capActual.iframe) {
-            let code = capActual.iframe.trim();
-            // Si el usuario puso solo la URL de Streamtape/Netu sin etiqueta iframe:
-            if (!code.includes('<iframe') && code.startsWith('http')) {
-                code = `<iframe src="${code}" allowfullscreen scrolling="no"></iframe>`;
-            }
-            container.innerHTML = code;
-        } else {
-            container.innerHTML = `<div style="display:flex; justify-content:center; align-items:center; height:100%; color:#aaa; font-size:14px;">Reproductor no disponible para este episodio.</div>`;
-        }
-
-        // 3. Inyectar Sinopsis
-        document.getElementById('txtSinopsisCap').textContent = (capActual && capActual.sinopsis) 
-            ? capActual.sinopsis 
-            : "No hay reseña disponible para este episodio.";
-
-        // 4. Configurar Botones Anterior / Siguiente
-        const btnAnt = document.getElementById('btnAnterior');
-        const btnSig = document.getElementById('btnSiguiente');
-
-        const indexActual = capitulosSerie.findIndex(c => (c.capitulo || 1) === capNum);
-
-        // Botón Anterior
-        if (indexActual > 0) {
-            const capAnt = capitulosSerie[indexActual - 1];
-            btnAnt.href = `ver.html?hub=${hubId}&temp=${tempNum}&cap=${capAnt.capitulo}`;
-            btnAnt.classList.remove('disabled');
-        } else {
-            btnAnt.removeAttribute('href');
-            btnAnt.classList.add('disabled');
-        }
-
-        // Botón Siguiente
-        if (indexActual !== -1 && indexActual < capitulosSerie.length - 1) {
-            const capSig = capitulosSerie[indexActual + 1];
-            btnSig.href = `ver.html?hub=${hubId}&temp=${tempNum}&cap=${capSig.capitulo}`;
-            btnSig.classList.remove('disabled');
-        } else {
-            btnSig.removeAttribute('href');
-            btnSig.classList.add('disabled');
-        }
-
-        // 5. Inyectar Lista Vertical de Episodios
-        document.getElementById('txtTemporadaNombre').textContent = `▼ Temporada ${tempNum}`;
-        const listaContenedor = document.getElementById('contenedorEpisodios');
-        listaContenedor.innerHTML = '';
-
-        capitulosSerie.forEach(c => {
-            const numCap = c.capitulo || 1;
-            const link = document.createElement('a');
-            link.href = `ver.html?hub=${hubId}&temp=${tempNum}&cap=${numCap}`;
-            link.className = `episode-item ${numCap === capNum ? 'active' : ''}`;
-            link.textContent = `Capitulo ${numCap}- ${c.titulo || 'Sin Título'}`;
-            listaContenedor.appendChild(link);
-        });
+    if (!hubId) {
+      app.innerHTML = '<div class="card"><p class="loading" style="color:#ff4d4d;">No se especificó ningún contenido.</p></div>';
+      return;
     }
+
+    try {
+      const res = await fetch('catalogo.json?t=' + Date.now());
+      if (!res.ok) throw new Error('Error al cargar catalogo.json');
+      const data = await res.json();
+
+      const hubs = data.hubs || data;
+      const hub = hubs.find(h => String(h.id) === String(hubId));
+
+      if (!hub) {
+        app.innerHTML = '<div class="card"><p class="loading" style="color:#ff4d4d;">Contenido no encontrado en el catálogo.</p></div>';
+        return;
+      }
+
+      const seasons = hub.seasons || [];
+      const season = seasons.find(sec => parseInt(sec.season, 10) === tempNum) || seasons[0];
+      const episodes = (season && Array.isArray(season.episodes)) ? [...season.episodes] : [];
+
+      episodes.sort((a, b) => (parseInt(a.episode || a.num || 1, 10)) - (parseInt(b.episode || b.num || 1, 10)));
+
+      const idxActual = episodes.findIndex(ep => (parseInt(ep.episode || ep.num || 1, 10)) === epNum);
+      const epActual = idxActual !== -1 ? episodes[idxActual] : (episodes[0] || null);
+      const idxFinal = idxActual !== -1 ? idxActual : (epActual ? 0 : -1);
+
+      const numReal = epActual ? (parseInt(epActual.episode || epActual.num || epNum, 10)) : epNum;
+      const tituloEp = epActual ? (epActual.title || `Capítulo ${numReal}`) : `Capítulo ${numReal}`;
+      const sinopsisEp = (epActual && epActual.synopsis) ? epActual.synopsis : 'Sin reseña disponible para este episodio.';
+      const urlVideo = epActual ? extraerSrcIframe(epActual.videoUrl || epActual.iframe || epActual.url) : '';
+
+      const epAnterior = idxFinal > 0 ? episodes[idxFinal - 1] : null;
+      const epSiguiente = (idxFinal !== -1 && idxFinal < episodes.length - 1) ? episodes[idxFinal + 1] : null;
+
+      const hrefAnterior = epAnterior
+        ? `ver.html?id=${encodeURIComponent(hub.id)}&s=${season.season}&e=${parseInt(epAnterior.episode || epAnterior.num || 1, 10)}`
+        : '#';
+      const hrefSiguiente = epSiguiente
+        ? `ver.html?id=${encodeURIComponent(hub.id)}&s=${season.season}&e=${parseInt(epSiguiente.episode || epSiguiente.num || 1, 10)}`
+        : '#';
+
+      const listaHtml = episodes.map(ep => {
+        const n = parseInt(ep.episode || ep.num || 1, 10);
+        const t = ep.title || `Capítulo ${n}`;
+        const activa = n === numReal ? 'active' : '';
+        return `<a class="episode-item ${activa}" href="ver.html?id=${encodeURIComponent(hub.id)}&s=${season.season}&e=${n}">Episodio ${n} - ${t}</a>`;
+      }).join('');
+
+      const playerHtml = urlVideo
+        ? `<iframe src="${urlVideo}" allowfullscreen scrolling="no"></iframe>`
+        : `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8b949e;font-size:14px;">Reproductor no disponible para este episodio.</div>`;
+
+      app.innerHTML = `
+        <div class="video-info-header">
+          <div class="video-title">${hub.title}</div>
+          <div class="video-subtitle">Episodio ${numReal} de la Temporada ${season ? season.season : tempNum}: ${tituloEp}</div>
+        </div>
+
+        <div class="player-box">${playerHtml}</div>
+
+        <div class="nav-buttons">
+          <a class="btn-nav ${epAnterior ? '' : 'disabled'}" href="${hrefAnterior}">Anterior</a>
+          <a class="btn-nav secondary" href="hub.html?id=${encodeURIComponent(hub.id)}">Menú del Título</a>
+          <a class="btn-nav ${epSiguiente ? '' : 'disabled'}" href="${hrefSiguiente}">Siguiente</a>
+        </div>
+
+        <div class="card">
+          <div class="card-header">Reseña del episodio</div>
+          <p class="sinopsis-text">${sinopsisEp}</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">Episodios</div>
+          <div class="season-bar">▼ Temporada ${season ? season.season : tempNum}</div>
+          <div class="episodes-list">${listaHtml || '<p class="sinopsis-text">No hay episodios listados en esta temporada.</p>'}</div>
+        </div>
+      `;
+    } catch (err) {
+      app.innerHTML = '<div class="card"><p class="loading" style="color:#ff4d4d;">Error al cargar los datos desde catalogo.json.</p></div>';
+    }
+  }
+
+  iniciarReproductor();
 </script>
 
 </body>
