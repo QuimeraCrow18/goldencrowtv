@@ -383,6 +383,28 @@
           ]
         }
       ]
+    },
+    {
+      "id": "escuadron-suicida-saga",
+      "title": "Escuadrón Suicida — Saga",
+      "category": "peliculas",
+      "poster": "https://www.google.com/imgres?q=p%20escuadr%C3%B3n%20suicida%20sagas%201%2C2%20y%203&imgurl=https%3A%2F%2Fpecime.com.mx%2Fwp-content%2Fuploads%2F2021%2F08%2F2.-the_suicide_squad-236433176-large-690x1024.jpg&imgrefurl=https%3A%2F%2Fpecime.com.mx%2Fel-escuadron-suicida-the-suicide-squad%2F&docid=0iNa5XAZr19WgM&tbnid=P67v4ziWi8FiGM&vet=12ahUKEwjE9vCCjLGYAxW-IEQIHW3bI8gQnPAOegUIuQIQAA..i&w=690&h=1024&hcb=2&ved=2ahUKEwjE9vCCjLGYAxW-IEQIHW3bI8gQnPAOegUIuQIQAA",
+      "synopsis": "Colección con las películas de acción real y animación centradas en la Fuerza Especial X de DC. Supervillanos encarcelados aceptan misiones secretas de alto riesgo a cambio de reducir condenas, mientras enfrentan explosivos implantados y traiciones.",
+      "seasons": [
+        {
+          "season": 1,
+          "image": "https://www.google.com/imgres?q=escuqdron%20suicida%201&imgurl=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FM%2FMV5BMjQ1OTc4ODc5MF5BMl5BanBnXkFtZTgwMzM3NjcwOTE%40._V1_FMjpg_UX1000_.jpg&imgrefurl=https%3A%2F%2Fwww.imdb.com%2Fes-es%2Ftitle%2Ftt1386697%2Fmediaviewer%2Frm943919360%2F&docid=Czc7-tehSKiuxM&tbnid=OqGp-6wPPmgAPM&vet=12ahUKEwiMvIbijLGYAxUx7ckDHX5nBJ0QnPAOegQIDhAA..i&w=1000&h=1463&hcb=2&ved=2ahUKEwiMvIbijLGYAxUx7ckDHX5nBJ0QnPAOegQIDhAA",
+          "episodes": [
+            {
+              "episode": 1,
+              "title": "Escuadrón Suicida (2016)",
+              "videoUrl": "<iframe src=\"https://streamtape.com/e/oDYRKOWageIMxL/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
+              "downloadUrl": "",
+              "synopsis": "Amanda Waller recluta a un equipo de supervillanos encarcelados en Belle Reve para cumplir misiones secretas de alto riesgo a cambio de reducir sus condenas, mientras enfrentan una amenaza mística y la desconfianza dentro del equipo."
+            }
+          ]
+        }
+      ]
     }
   ],
   "sponsors": [],
