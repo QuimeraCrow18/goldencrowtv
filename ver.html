@@ -86,9 +86,22 @@
 <script>
   function extraerSrcIframe(valor) {
     if (!valor) return '';
+
     const texto = String(valor).trim();
-    const match = texto.match(/src=["']([^"']+)["']/i);
-    return match ? match[1] : texto;
+    const match = texto.match(/src\s*=\s*["']([^"']+)["']/i);
+    let src = (match ? match[1] : texto).trim();
+
+    // Convierte enlaces escritos como [https://...](https://...) en una URL directa.
+    const markdownLink = src.match(/^\[(https?:\/\/[^\]]+)\]\((https?:\/\/[^)]+)\)$/i);
+    if (markdownLink) src = markdownLink[2];
+
+    // Convierte entidades HTML comunes y elimina envolturas accidentales.
+    src = src
+      .replace(/&amp;/gi, '&')
+      .replace(/^<|>$/g, '')
+      .trim();
+
+    return /^https?:\/\//i.test(src) ? src : '';
   }
 
   async function iniciarReproductor() {
