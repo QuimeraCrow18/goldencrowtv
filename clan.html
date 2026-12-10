@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clan ॐiluminati - Golden Crow TV</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='52' fill='%23ff4500'%3E%E0%A5%90%3C/text%3E%3C/svg%3E">
   <style>
     body { background-color: #0d0f12; color: #fff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }
     header { background: #161b22; padding: 15px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 1px solid #30363d; gap: 15px; position: sticky; top: 0; z-index: 1000; }
@@ -71,7 +72,6 @@
 
       html += `</div>`;
 
-      // Roster de jugadores
       if (clan.roster) {
         html += `<div class="section-title">🏆 Cuadro de Honor / Roster</div>`;
         html += `<div class="roster-grid">`;
@@ -85,7 +85,6 @@
         html += `</div>`;
       }
 
-      // Video destacado del Clan
       if (clan.video) {
         html += `<div class="section-title">🎥 Jugadas y Clips del Clan</div>`;
         html += `<div class="video-wrapper">`;
@@ -100,7 +99,7 @@
       container.innerHTML = html;
 
     } catch (e) {
-      container.innerHTML = '<div class="loading" style="color:#ff4d4d;">Error al cargar los datos del clan desde GitHub.</div>';
+      container.innerHTML = '<div class="loading" style="color:#ff4d4d;">Error al cargar los datos del clan.</div>';
     }
   }
 
