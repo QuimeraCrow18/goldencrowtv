@@ -1,726 +1,792 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel Admin - GOLDEN CROW TV</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin - GOLDEN CROW TV</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23161b22'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23ff4500' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='28' fill='%23ff6b00'%3E%E0%A5%90%3C/text%3E%3C/svg%3E">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
 
-        body {
-            background-color: #0d0d14;
-            color: #e1e1e6;
-            padding: 20px;
-        }
+    body {
+      background-color: #0d0d14;
+      color: #e1e1e6;
+      padding: 20px;
+    }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
 
-        .header-title {
-            text-align: center;
-            color: #ff6b00;
-            margin-bottom: 25px;
-            font-size: 24px;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
+    .header-title {
+      text-align: center;
+      color: #ff6b00;
+      margin-bottom: 10px;
+      font-size: 24px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
 
-        .card {
-            background: #161622;
-            border: 1px solid #28283d;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-        }
+    .status-bar {
+      text-align: center;
+      font-size: 13px;
+      margin-bottom: 20px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #161622;
+      border: 1px solid #28283d;
+      color: #b8c0c8;
+    }
 
-        .card-title {
-            color: #ff6b00;
-            font-size: 18px;
-            margin-bottom: 15px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+    .card {
+      background: #161622;
+      border: 1px solid #28283d;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
 
-        label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 13px;
-            color: #a0a0b8;
-        }
+    .card-title {
+      color: #ff6b00;
+      font-size: 18px;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
 
-        input[type="text"],
-        input[type="number"],
-        select,
-        textarea {
-            width: 100%;
-            padding: 10px 12px;
-            background: #0f0f17;
-            border: 1px solid #2d2d42;
-            border-radius: 6px;
-            color: #ffffff;
-            font-size: 14px;
-            margin-bottom: 15px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      color: #a0a0b8;
+    }
 
-        input[type="text"]:focus,
-        input[type="number"]:focus,
-        select:focus,
-        textarea:focus {
-            border-color: #ff6b00;
-        }
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: #0f0f17;
+      border: 1px solid #2d2d42;
+      border-radius: 6px;
+      color: #ffffff;
+      font-size: 14px;
+      margin-bottom: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
 
-        .form-row {
-            display: flex;
-            gap: 15px;
-        }
+    input:focus, select:focus, textarea:focus {
+      border-color: #ff6b00;
+    }
 
-        .form-row .form-group {
-            flex: 1;
-        }
+    .form-row {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
 
-        .btn {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 6px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.2s, opacity 0.2s;
-        }
+    .form-row .form-group {
+      flex: 1;
+      min-width: 180px;
+    }
 
-        .btn-orange { background: #ff6b00; color: #ffffff; }
-        .btn-orange:hover { background: #e05e00; }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+      margin-bottom: 8px;
+    }
 
-        .btn-green { background: #28a745; color: #ffffff; }
-        .btn-green:hover { background: #218838; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-orange { background: #ff6b00; color: #ffffff; }
+    .btn-orange:hover { background: #e05e00; }
+    .btn-green { background: #28a745; color: #ffffff; }
+    .btn-green:hover { background: #218838; }
+    .btn-purple { background: #8e44ad; color: #ffffff; }
+    .btn-purple:hover { background: #73328e; }
+    .btn-blue { background: #17a2b8; color: #ffffff; }
+    .btn-blue:hover { background: #138496; }
+    .btn-danger { background: #d9534f; color: #ffffff; }
+    .btn-danger:hover { background: #c9302c; }
 
-        .btn-purple { background: #8e44ad; color: #ffffff; }
-        .btn-purple:hover { background: #73328e; }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
 
-        .btn-blue { background: #17a2b8; color: #ffffff; }
-        .btn-blue:hover { background: #138496; }
+    .hub-thumb {
+      background: #0f0f17;
+      border: 2px solid #28283d;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
 
-        .btn-danger { background: #d9534f; color: #ffffff; }
-        .btn-danger:hover { background: #c9302c; }
+    .hub-thumb:hover, .hub-thumb.active {
+      border-color: #ff6b00;
+      transform: scale(1.03);
+    }
 
-        /* Grilla de miniaturas en la Sección 3 */
-        .hub-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-            gap: 12px;
-            margin-bottom: 20px;
-            max-height: 250px;
-            overflow-y: auto;
-            padding-right: 5px;
-        }
+    .hub-thumb img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+    }
 
-        .hub-thumb {
-            background: #0f0f17;
-            border: 2px solid #28283d;
-            border-radius: 6px;
-            overflow: hidden;
-            cursor: pointer;
-            text-align: center;
-            transition: transform 0.2s, border-color 0.2s;
-        }
+    .hub-thumb p {
+      font-size: 11px;
+      padding: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #ddd;
+    }
 
-        .hub-thumb:hover, .hub-thumb.active {
-            border-color: #ff6b00;
-            transform: scale(1.03);
-        }
+    .box-sub {
+      background: #0f0f18;
+      border: 1px solid #2a2a3d;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 15px;
+    }
 
-        .hub-thumb img {
-            width: 100%;
-            height: 120px;
-            object-fit: cover;
-            display: block;
-        }
-
-        .hub-thumb p {
-            font-size: 11px;
-            padding: 5px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            color: #ddd;
-        }
-
-        .box-sub {
-            background: #0f0f18;
-            border: 1px solid #2a2a3d;
-            border-radius: 8px;
-            padding: 15px;
-            margin-top: 15px;
-        }
-
-        .sub-header {
-            color: #ff6b00;
-            font-size: 15px;
-            margin-bottom: 12px;
-            font-weight: bold;
-        }
-    </style>
+    .sub-header {
+      color: #ff6b00;
+      font-size: 15px;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+  </style>
 </head>
 <body>
 
 <div class="container">
+  <h1 class="header-title">PANEL ADMIN ॐ GOLDEN CROW TV</h1>
+  <div class="status-bar" id="statusBar">Listo. Ingresa tu token y pulsa "Cargar desde GitHub" para leer catalogo.json.</div>
 
-    <h1 class="header-title">PANEL ADMIN ॐ GOLDEN CROW TV</h1>
+  <!-- TOKEN GITHUB -->
+  <div class="card">
+    <div class="card-title">🔑 Conexión con GitHub (QuimeraCrow18/goldencrowtv)</div>
+    <label for="githubToken">Personal Access Token (PAT con permiso Contents Read & Write):</label>
+    <div class="form-row">
+      <div class="form-group">
+        <input type="password" id="githubToken" placeholder="ghp_... o github_pat_...">
+      </div>
+      <div style="width: 190px;">
+        <button class="btn btn-green" onclick="cargarCatalogoGitHub()">📥 Cargar desde GitHub</button>
+      </div>
+      <div style="width: 190px;">
+        <button class="btn btn-orange" onclick="publicarCatalogoGitHub('Actualización manual desde Panel Admin')">🚀 Publicar en GitHub</button>
+      </div>
+    </div>
+  </div>
 
-    <!-- TOKEN GITHUB PAT -->
-    <div class="card">
-        <label for="githubToken">Token de Acceso de GitHub (Personal Access Token PAT):</label>
-        <div class="form-row">
-            <div class="form-group">
-                <input type="text" id="githubToken" placeholder="ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
-            </div>
-            <div style="width: 160px;">
-                <button class="btn btn-green" onclick="cargarDatosBase()">💾 Cargar Datos</button>
-            </div>
-        </div>
+  <!-- SECCIÓN 1: CREAR NUEVO HUB -->
+  <div class="card">
+    <div class="card-title">🎬 1. Crear Nuevo Hub (Película / Serie / Anime / Telenovela)</div>
+    <label for="hubId">ID Único del Hub:</label>
+    <input type="text" id="hubId" placeholder="ej. rick-y-morty">
+
+    <label for="hubTitulo">Título del Hub:</label>
+    <input type="text" id="hubTitulo" placeholder="Ej. Rick y Morty" oninput="generarHubId()">
+
+    <label for="hubCategoria">Categoría:</label>
+    <select id="hubCategoria">
+      <option value="peliculas">peliculas</option>
+      <option value="series">series</option>
+      <option value="anime">anime</option>
+      <option value="telenovelas">telenovelas</option>
+    </select>
+
+    <label for="hubPortada">URL Directa de Portada / Póster:</label>
+    <input type="text" id="hubPortada" placeholder="https://i.pinimg.com/...">
+
+    <label for="hubSinopsis">Sinopsis General:</label>
+    <textarea id="hubSinopsis" rows="3" placeholder="Sinopsis..."></textarea>
+
+    <button class="btn btn-orange" onclick="guardarNuevoHub()">➕ Agregar Hub al Catálogo</button>
+  </div>
+
+  <!-- SECCIÓN 2: AGREGAR EPISODIO / PELÍCULA A TEMPORADA -->
+  <div class="card">
+    <div class="card-title">📺 2. Agregar Episodio / Contenido a Temporada</div>
+    <label for="selectHubDestino">Selecciona el Hub Destino:</label>
+    <select id="selectHubDestino"></select>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="capTemporada">Temporada:</label>
+        <input type="number" id="capTemporada" value="2" min="1">
+      </div>
+      <div class="form-group">
+        <label for="capNumero">Número de Episodio:</label>
+        <input type="number" id="capNumero" value="1" min="1">
+      </div>
     </div>
 
-    <!-- SECCIÓN 1: CREAR NUEVO HUB -->
-    <div class="card">
-        <div class="card-title">📷 1. Crear Nuevo Hub (Serie / Anime / Película / Telenovela)</div>
-        
-        <label for="hubId">ID Único del Hub (se ajusta automáticamente):</label>
-        <input type="text" id="hubId" placeholder="ej. dragon-ball-z">
+    <label for="capBanner">URL Imagen de Temporada (Opcional, usa póster del Hub si va vacío):</label>
+    <input type="text" id="capBanner" placeholder="https://...">
 
-        <label for="hubTitulo">Título del Hub:</label>
-        <input type="text" id="hubTitulo" placeholder="Ej. Dragon Ball Z" oninput="generarHubId()">
+    <label for="capTitulo">Título del Episodio:</label>
+    <input type="text" id="capTitulo" placeholder="Ej. A Rickle in Time">
 
-        <label for="hubCategoria">Categoría:</label>
-        <select id="hubCategoria">
-            <option value="Peliculas">Peliculas</option>
-            <option value="Series">Series</option>
-            <option value="Anime">Anime</option>
-            <option value="Telenovelas">Telenovelas</option>
+    <label for="capVideoUrl">Iframe o URL de Reproducción Online:</label>
+    <input type="text" id="capVideoUrl" placeholder='<iframe src="https://streamtape.com/e/..." width="800" height="600" allowfullscreen allowtransparency allow="autoplay" scrolling="no" frameborder="0"></iframe>'>
+
+    <label for="capDescarga">Enlace de Descarga (Opcional):</label>
+    <input type="text" id="capDescarga" placeholder="https://...">
+
+    <label for="capSinopsis">Sinopsis del Episodio:</label>
+    <textarea id="capSinopsis" rows="2" placeholder="Resumen del episodio..."></textarea>
+
+    <button class="btn btn-orange" onclick="agregarEpisodioCatalogo()">➕ Agregar Episodio al Catálogo</button>
+  </div>
+
+  <!-- SECCIÓN 3: EDITAR HUB Y EPISODIOS -->
+  <div class="card">
+    <div class="card-title">✏️ 3. Editar Hub o Episodios Existentes</div>
+    <div class="hub-grid" id="gridHubsEdit"></div>
+
+    <div id="formEditHub" style="display: none;">
+      <label for="editHubId">ID del Hub:</label>
+      <input type="text" id="editHubId" readonly style="opacity: 0.6;">
+
+      <label for="editHubTitulo">Título:</label>
+      <input type="text" id="editHubTitulo">
+
+      <label for="editHubCategoria">Categoría:</label>
+      <select id="editHubCategoria">
+        <option value="peliculas">peliculas</option>
+        <option value="series">series</option>
+        <option value="anime">anime</option>
+        <option value="telenovelas">telenovelas</option>
+      </select>
+
+      <label for="editHubPortada">URL Póster:</label>
+      <input type="text" id="editHubPortada">
+
+      <label for="editHubSinopsis">Sinopsis:</label>
+      <textarea id="editHubSinopsis" rows="3"></textarea>
+
+      <button class="btn btn-green" onclick="guardarCambiosHub()">💾 Aplicar Cambios al Hub</button>
+
+      <div class="box-sub">
+        <div class="sub-header">🎞️ Editar o Eliminar Episodio</div>
+        <label for="selectCapituloEdit">Selecciona temporada y episodio:</label>
+        <select id="selectCapituloEdit" onchange="cargarDatosCapituloSeleccionado()">
+          <option value="">-- Selecciona un episodio --</option>
         </select>
 
-        <label for="hubPortada">URL de Portada Principal (Fondo / Póster):</label>
-        <input type="text" id="hubPortada" placeholder="https://...">
-
-        <label for="hubSinopsis">Sinopsis General:</label>
-        <textarea id="hubSinopsis" rows="3" placeholder="Sinopsis..."></textarea>
-
-        <button class="btn btn-orange" onclick="guardarNuevoHub()">💾 Guardar Hub Principal</button>
-    </div>
-
-    <!-- SECCIÓN 2: AGREGAR CONTENIDO / CAPÍTULO -->
-    <div class="card">
-        <div class="card-title">🎬 2. Agregar Contenido / Capítulo / Temporadas</div>
-
-        <label for="selectHubDestino">Selecciona el Hub Destino:</label>
-        <select id="selectHubDestino">
-            <option value="">-- Selecciona un Hub --</option>
-        </select>
-
-        <div class="form-row">
+        <div id="formDetalleCapEdit" style="display: none; margin-top: 10px;">
+          <div class="form-row">
             <div class="form-group">
-                <label for="capTemporada">Número de Temporada:</label>
-                <input type="number" id="capTemporada" value="1">
+              <label for="eCapTemp">Temporada:</label>
+              <input type="number" id="eCapTemp" min="1">
             </div>
             <div class="form-group">
-                <label for="capNumero">Número de Capítulo / Película:</label>
-                <input type="number" id="capNumero" value="1">
+              <label for="eCapNum">Episodio:</label>
+              <input type="number" id="eCapNum" min="1">
             </div>
-        </div>
+          </div>
 
-        <label for="capBanner">URL Imagen / Banner de Temporada (Opcional):</label>
-        <input type="text" id="capBanner" placeholder="https://...">
+          <label for="eCapTitulo">Título:</label>
+          <input type="text" id="eCapTitulo">
 
-        <label for="capTitulo">Título del Capítulo / Película:</label>
-        <input type="text" id="capTitulo" placeholder="Ej. El regreso de Saitama">
+          <label for="eCapVideoUrl">VideoUrl (Iframe o URL):</label>
+          <input type="text" id="eCapVideoUrl">
 
-        <label for="capIframe">Enlace de Reproducción Online (Opcional - Iframe o URL):</label>
-        <input type="text" id="capIframe" placeholder="<iframe src='...' ...></iframe> o enlace directo">
+          <label for="eCapDescarga">DownloadUrl:</label>
+          <input type="text" id="eCapDescarga">
 
-        <label for="capDescarga">Enlace de Descarga (Opcional - TeraBox / Externo):</label>
-        <input type="text" id="capDescarga" placeholder="https://terabox.com/... o déjalo vacío">
+          <label for="eCapSinopsis">Sinopsis:</label>
+          <textarea id="eCapSinopsis" rows="2"></textarea>
 
-        <label for="capSinopsis">Sinopsis del Capítulo (Opcional):</label>
-        <textarea id="capSinopsis" rows="2" placeholder="Resumen del episodio..."></textarea>
-
-        <button class="btn btn-orange" onclick="guardarCapitulo()">💾 Guardar Contenido / Capítulo</button>
-    </div>
-
-    <!-- SECCIÓN 3: EDITAR O RE-EDITAR CONTENIDO (HUB + CAPÍTULOS) -->
-    <div class="card">
-        <div class="card-title">✏️ 3. Editar o Re-editar Contenido (Selección por Clic)</div>
-        <p style="font-size: 12px; color: #aaa; margin-bottom: 10px;">Selecciona una película o serie haciendo clic en su miniatura:</p>
-
-        <!-- Grilla de miniaturas -->
-        <div class="hub-grid" id="gridHubsEdit">
-            <!-- Se llena dinámicamente con JS -->
-        </div>
-
-        <div id="formEditHub" style="display: none;">
-            <label for="editHubId">ID del Hub Seleccionado:</label>
-            <input type="text" id="editHubId" readonly style="opacity: 0.6;">
-
-            <label for="editHubTitulo">Nuevo Título del Hub:</label>
-            <input type="text" id="editHubTitulo">
-
-            <label for="editHubCategoria">Nueva Categoría:</label>
-            <select id="editHubCategoria">
-                <option value="Peliculas">Peliculas</option>
-                <option value="Series">Series</option>
-                <option value="Anime">Anime</option>
-                <option value="Telenovelas">Telenovelas</option>
-            </select>
-
-            <label for="editHubPortada">Nueva URL Portada / Póster:</label>
-            <input type="text" id="editHubPortada">
-
-            <label for="editHubSinopsis">Nueva Sinopsis General:</label>
-            <textarea id="editHubSinopsis" rows="3"></textarea>
-
-            <button class="btn btn-green" onclick="guardarCambiosHub()">💾 Guardar Cambios del Hub</button>
-
-            <!-- 🌟 APARTADO GESTOR DE CAPÍTULOS / TEMPORADAS DE ESTE HUB 🌟 -->
-            <div class="box-sub">
-                <div class="sub-header">📺 Editar o Eliminar Capítulos de este Hub</div>
-                
-                <label for="selectCapituloEdit">Selecciona el capítulo a modificar:</label>
-                <select id="selectCapituloEdit" onchange="cargarDatosCapituloSeleccionado()">
-                    <option value="">-- Selecciona un capítulo --</option>
-                </select>
-
-                <div id="formDetalleCapEdit" style="display: none; margin-top: 10px;">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="eCapTemp">Nº Temporada:</label>
-                            <input type="number" id="eCapTemp">
-                        </div>
-                        <div class="form-group">
-                            <label for="eCapNum">Nº Capítulo / Episodio:</label>
-                            <input type="number" id="eCapNum">
-                        </div>
-                    </div>
-
-                    <label for="eCapTitulo">Título del Capítulo:</label>
-                    <input type="text" id="eCapTitulo">
-
-                    <label for="eCapIframe">Iframe / Link Reproductor Online:</label>
-                    <input type="text" id="eCapIframe">
-
-                    <label for="eCapDescarga">Link Descarga (Opcional):</label>
-                    <input type="text" id="eCapDescarga">
-
-                    <label for="eCapSinopsis">Sinopsis del Capítulo:</label>
-                    <textarea id="eCapSinopsis" rows="2"></textarea>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <button class="btn btn-orange" onclick="actualizarCapituloActual()">💾 Actualizar Capítulo</button>
-                        </div>
-                        <div class="form-group">
-                            <button class="btn btn-danger" onclick="eliminarCapituloActual()">🗑️ Eliminar Capítulo</button>
-                        </div>
-                    </div>
-                </div>
+          <div class="form-row">
+            <div class="form-group">
+              <button class="btn btn-orange" onclick="actualizarCapituloActual()">💾 Guardar Episodio</button>
             </div>
-            <!-- FIN APARTADO -->
+            <div class="form-group">
+              <button class="btn btn-danger" onclick="eliminarCapituloActual()">🗑️ Eliminar Episodio</button>
+            </div>
+          </div>
         </div>
+      </div>
     </div>
+  </div>
 
-    <!-- SECCIÓN 4: ADMINISTRAR CLAN ILUMINATI -->
-    <div class="card">
-        <div class="card-title">🛡️ 4. Administrar Página del Clan (ॐiluminati)</div>
+  <!-- SECCIÓN 4: CLAN -->
+  <div class="card">
+    <div class="card-title">🛡️ 4. Datos del Clan (data.clan)</div>
+    <label for="clanTitle">Título del Clan:</label>
+    <input type="text" id="clanTitle">
 
-        <label for="clanAnuncio">Título / Anuncio de Reclutamiento:</label>
-        <input type="text" id="clanAnuncio" placeholder="👻 Clan Illuminati CODM 👻">
+    <label for="clanDesc">Descripción / Anuncio:</label>
+    <textarea id="clanDesc" rows="5"></textarea>
 
-        <label for="clanRequisitos">Descripción / Requisitos Básicos:</label>
-        <textarea id="clanRequisitos" rows="3" placeholder="Requisitos..."></textarea>
+    <label for="clanLink">Enlace Principal (Telegram / WhatsApp):</label>
+    <input type="text" id="clanLink">
 
-        <label for="clanLinkSocial">Enlace de Telegram / WhatsApp:</label>
-        <input type="text" id="clanLinkSocial" placeholder="https://t.me/...">
+    <label for="clanRoster">Roster / Jugadores (separados por coma o salto de línea):</label>
+    <textarea id="clanRoster" rows="2"></textarea>
 
-        <label for="clanRoster">Roster de Jugadores / Gamertags (Separados por coma o salto de línea):</label>
-        <textarea id="clanRoster" rows="2" placeholder="Crow, ILUMINATI_3, PlayerX..."></textarea>
+    <label for="clanVideo">Video Destacado (URL o iframe):</label>
+    <input type="text" id="clanVideo">
 
-        <label for="clanVideo">URL de Video Destacado / Clip Embebido (YouTube / Facebook iframe o link):</label>
-        <input type="text" id="clanVideo" placeholder="https://www.youtube.com/embed/... o <iframe ...>">
+    <button class="btn btn-purple" onclick="guardarDatosClan()">💾 Guardar Cambios del Clan</button>
+  </div>
 
-        <button class="btn btn-purple" onclick="guardarDatosClan()">💾 Actualizar Datos del Clan</button>
-    </div>
-
-    <!-- SECCIÓN 5: REDES SOCIALES Y CANALES OFICIALES -->
-    <div class="card">
-        <div class="card-title">🌐 5. Redes Sociales y Canales Oficiales</div>
-
-        <label for="socialWhatsapp">Enlace de WhatsApp (Grupo / Comunidad / Chat):</label>
+  <!-- SECCIÓN 5: REDES Y BANNERS -->
+  <div class="card">
+    <div class="card-title">🌐 5. Redes Sociales (data.social) y Banners (data.banners)</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="socialWhatsapp">WhatsApp:</label>
         <input type="text" id="socialWhatsapp">
-
-        <label for="socialTelegram">Enlace de Telegram (Canal / Grupo):</label>
+      </div>
+      <div class="form-group">
+        <label for="socialTelegram">Telegram:</label>
         <input type="text" id="socialTelegram">
-
-        <label for="socialYoutube">Enlace de YouTube (Canal / Video):</label>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="socialYoutube">YouTube:</label>
         <input type="text" id="socialYoutube">
-
-        <label for="socialFacebook">Enlace de Facebook (Página / Grupo):</label>
+      </div>
+      <div class="form-group">
+        <label for="socialFacebook">Facebook:</label>
         <input type="text" id="socialFacebook">
-
-        <label for="socialInstagram">Enlace de Instagram:</label>
-        <input type="text" id="socialInstagram">
-
-        <label for="socialTiktok">Enlace de TikTok:</label>
-        <input type="text" id="socialTiktok">
-
-        <button class="btn btn-blue" onclick="guardarRedesSociales()">💾 Guardar Redes y Canales</button>
+      </div>
     </div>
+    <button class="btn btn-blue" onclick="guardarRedesSociales()">💾 Guardar Redes</button>
 
-    <!-- SECCIÓN 6: BANNERS Y PUBLICIDAD -->
-    <div class="card">
-        <div class="card-title">★ 6. Banners y Publicidad (Estáticos o GIFs)</div>
-
-        <label for="bannerTipo">Tipo de Registro:</label>
-        <select id="bannerTipo">
-            <option value="General">Banner de Publicidad General (GIF o Imagen)</option>
-            <option value="Patrocinador">Patrocinador del Clan</option>
-        </select>
-
-        <label for="bannerNombre">Nombre del Anunciante / Banner:</label>
-        <input type="text" id="bannerNombre" placeholder="Ej. Patrocinio Illuminati">
-
-        <label for="bannerImagen">URL de la Imagen o GIF Animado:</label>
-        <input type="text" id="bannerImagen" placeholder="https://... (.gif, .png, .jpg)">
-
-        <label for="bannerDestino">Enlace de Destino (al hacer clic):</label>
-        <input type="text" id="bannerDestino" placeholder="https://...">
-
-        <button class="btn btn-green" onclick="guardarBanner()">💾 Registrar Banner / Patrocinador</button>
+    <div class="box-sub">
+      <div class="sub-header">★ Agregar Banner</div>
+      <label for="bannerNombre">Nombre:</label>
+      <input type="text" id="bannerNombre">
+      <label for="bannerImagen">URL Imagen / GIF:</label>
+      <input type="text" id="bannerImagen">
+      <label for="bannerDestino">URL Destino:</label>
+      <input type="text" id="bannerDestino">
+      <button class="btn btn-green" onclick="agregarBanner()">➕ Agregar Banner</button>
     </div>
-
+  </div>
 </div>
 
-<!-- SCRIPT Y LÓGICA -->
 <script>
-    let baseDatos = {
-        hubs: [],
-        capitulos: [],
-        clan: {},
-        redes: {},
-        banners: []
+  const REPO_OWNER = 'QuimeraCrow18';
+  const REPO_NAME = 'goldencrowtv';
+  const FILE_PATH = 'catalogo.json';
+  const BRANCH = 'main';
+
+  let catalogo = {
+    clan: {},
+    hubs: [],
+    sponsors: [],
+    banners: [],
+    social: {}
+  };
+
+  let archivoSha = null;
+  let hubSeleccionadoId = null;
+  let refCapituloSeleccionado = null; // { seasonIdx, epIdx }
+
+  function setStatus(msg, isError = false) {
+    const el = document.getElementById('statusBar');
+    el.textContent = msg;
+    el.style.color = isError ? '#ff6b6b' : '#58a6ff';
+  }
+
+  function limpiarUrl(url) {
+    if (!url) return '';
+    let limpia = String(url).trim();
+    const md = limpia.match(/^\[[^\]]*\]\((https?:\/\/[^)]+)\)$/i);
+    if (md) limpia = md[1];
+    try {
+      const parsed = new URL(limpia);
+      if (parsed.hostname.includes('google.') && parsed.pathname === '/imgres') {
+        const imgurl = parsed.searchParams.get('imgurl');
+        if (imgurl) return decodeURIComponent(imgurl);
+      }
+    } catch (_) {}
+    return limpia;
+  }
+
+  function normalizarIframe(valor) {
+    if (!valor) return '';
+    const txt = String(valor).trim();
+    const matchSrc = txt.match(/src\s*=\s*["']?([^"'\s>]+)["']?/i);
+    let src = matchSrc ? matchSrc[1] : txt;
+    src = limpiarUrl(src).replace(/&amp;/gi, '&');
+    if (!/^https?:\/\//i.test(src)) return '';
+    if (txt.toLowerCase().includes('<iframe')) {
+      return `<iframe src="${src}" width="800" height="600" allowfullscreen allowtransparency allow="autoplay" scrolling="no" frameborder="0"></iframe>`;
+    }
+    return `<iframe src="${src}" width="800" height="600" allowfullscreen allowtransparency allow="autoplay" scrolling="no" frameborder="0"></iframe>`;
+  }
+
+  function generarHubId() {
+    const titulo = document.getElementById('hubTitulo').value;
+    const id = titulo.toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9 -]/g, "")
+      .replace(/\s+/g, "-")
+      .replace(/-+/g, "-");
+    document.getElementById('hubId').value = id;
+  }
+
+  function codificarBase64Utf8(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function decodificarBase64Utf8(b64) {
+    const bin = atob(b64.replace(/\n/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  async function cargarCatalogoGitHub() {
+    const token = document.getElementById('githubToken').value.trim();
+    if (!token) {
+      setStatus('Pega tu Personal Access Token de GitHub primero.', true);
+      return;
+    }
+    localStorage.setItem('gc_github_token', token);
+    setStatus('Cargando catalogo.json desde GitHub...');
+
+    try {
+      const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}?ref=${BRANCH}`;
+      const res = await fetch(url, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json'
+        }
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      archivoSha = json.sha;
+      const parsed = JSON.parse(decodificarBase64Utf8(json.content));
+
+      catalogo = {
+        clan: parsed.clan || {},
+        hubs: Array.isArray(parsed.hubs) ? parsed.hubs : [],
+        sponsors: Array.isArray(parsed.sponsors) ? parsed.sponsors : [],
+        banners: Array.isArray(parsed.banners) ? parsed.banners : [],
+        social: parsed.social || {}
+      };
+
+      rellenarFormulariosAuxiliares();
+      actualizarVistasPanel();
+      setStatus(`Catálogo cargado (${catalogo.hubs.length} hubs). SHA listo para publicar.`);
+    } catch (err) {
+      setStatus(`Error al cargar desde GitHub: ${err.message}`, true);
+    }
+  }
+
+  async function publicarCatalogoGitHub(mensajeCommit = 'Actualizar catalogo.json') {
+    const token = document.getElementById('githubToken').value.trim();
+    if (!token) {
+      setStatus('Falta el token de GitHub para publicar.', true);
+      return;
+    }
+    if (!archivoSha) {
+      await cargarCatalogoGitHub();
+      if (!archivoSha) return;
+    }
+
+    setStatus('Publicando cambios en catalogo.json...');
+    try {
+      const contenidoJson = JSON.stringify(catalogo, null, 2);
+      const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`;
+      const res = await fetch(url, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: mensajeCommit,
+          content: codificarBase64Utf8(contenidoJson),
+          sha: archivoSha,
+          branch: BRANCH
+        })
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.message || `HTTP ${res.status}`);
+      }
+      const data = await res.json();
+      archivoSha = data.content.sha;
+      setStatus(`Publicado en GitHub (${data.commit.sha.slice(0, 7)}).`);
+    } catch (err) {
+      setStatus(`Error al publicar: ${err.message}`, true);
+    }
+  }
+
+  function rellenarFormulariosAuxiliares() {
+    const c = catalogo.clan || {};
+    document.getElementById('clanTitle').value = c.title || '';
+    document.getElementById('clanDesc').value = c.desc || '';
+    document.getElementById('clanLink').value = c.link || '';
+    document.getElementById('clanRoster').value = c.roster || '';
+    document.getElementById('clanVideo').value = c.video || '';
+
+    const s = catalogo.social || {};
+    document.getElementById('socialWhatsapp').value = s.whatsapp || '';
+    document.getElementById('socialTelegram').value = s.telegram || '';
+    document.getElementById('socialYoutube').value = s.youtube || '';
+    document.getElementById('socialFacebook').value = s.facebook || '';
+  }
+
+  function actualizarVistasPanel() {
+    const selectHub = document.getElementById('selectHubDestino');
+    selectHub.innerHTML = '<option value="">-- Selecciona un Hub --</option>';
+    catalogo.hubs.forEach(h => {
+      const opt = document.createElement('option');
+      opt.value = h.id;
+      opt.textContent = `${h.title} (${h.category || 'general'})`;
+      selectHub.appendChild(opt);
+    });
+
+    const grid = document.getElementById('gridHubsEdit');
+    grid.innerHTML = '';
+    if (catalogo.hubs.length === 0) {
+      grid.innerHTML = '<p style="color:#777;font-size:12px;grid-column:span 3;">Carga el catálogo desde GitHub para ver los hubs.</p>';
+      return;
+    }
+
+    catalogo.hubs.forEach(h => {
+      const div = document.createElement('div');
+      div.className = `hub-thumb ${hubSeleccionadoId === h.id ? 'active' : ''}`;
+      div.onclick = () => seleccionarHubParaEditar(h.id);
+      div.innerHTML = `
+        <img src="${limpiarUrl(h.poster) || 'https://via.placeholder.com/100x120?text=Sin+Img'}" alt="${h.title}">
+        <p>${h.title}</p>
+      `;
+      grid.appendChild(div);
+    });
+  }
+
+  function guardarNuevoHub() {
+    const id = document.getElementById('hubId').value.trim();
+    const title = document.getElementById('hubTitulo').value.trim();
+    const category = document.getElementById('hubCategoria').value;
+    const poster = limpiarUrl(document.getElementById('hubPortada').value);
+    const synopsis = document.getElementById('hubSinopsis').value.trim();
+
+    if (!id || !title) {
+      setStatus('Completa el título y el ID del Hub.', true);
+      return;
+    }
+    if (catalogo.hubs.some(h => h.id === id)) {
+      setStatus('Ya existe un Hub con ese ID.', true);
+      return;
+    }
+
+    catalogo.hubs.push({ id, title, category, poster, synopsis, seasons: [] });
+    actualizarVistasPanel();
+    setStatus(`Hub "${title}" agregado en memoria. Pulsa "Publicar en GitHub" para guardar.`);
+  }
+
+  function agregarEpisodioCatalogo() {
+    const hubId = document.getElementById('selectHubDestino').value;
+    const seasonNum = parseInt(document.getElementById('capTemporada').value, 10) || 1;
+    const epNum = parseInt(document.getElementById('capNumero').value, 10) || 1;
+    const title = document.getElementById('capTitulo').value.trim() || `Episodio ${epNum}`;
+    const videoUrl = normalizarIframe(document.getElementById('capVideoUrl').value);
+    const downloadUrl = limpiarUrl(document.getElementById('capDescarga').value);
+    const synopsis = document.getElementById('capSinopsis').value.trim();
+
+    const hub = catalogo.hubs.find(h => h.id === hubId);
+    if (!hub) {
+      setStatus('Selecciona un Hub destino.', true);
+      return;
+    }
+
+    if (!Array.isArray(hub.seasons)) hub.seasons = [];
+    let seasonObj = hub.seasons.find(s => parseInt(s.season, 10) === seasonNum);
+    if (!seasonObj) {
+      const imgTemp = limpiarUrl(document.getElementById('capBanner').value) || limpiarUrl(hub.poster) || '';
+      seasonObj = { season: seasonNum, image: imgTemp, episodes: [] };
+      hub.seasons.push(seasonObj);
+    }
+
+    if (!Array.isArray(seasonObj.episodes)) seasonObj.episodes = [];
+    const nuevoEp = { episode: epNum, title, videoUrl, downloadUrl, synopsis };
+    const idxExistente = seasonObj.episodes.findIndex(e => parseInt(e.episode, 10) === epNum);
+    if (idxExistente !== -1) {
+      seasonObj.episodes[idxExistente] = nuevoEp;
+    } else {
+      seasonObj.episodes.push(nuevoEp);
+    }
+
+    document.getElementById('capNumero').value = epNum + 1;
+    document.getElementById('capTitulo').value = '';
+    document.getElementById('capVideoUrl').value = '';
+    document.getElementById('capSinopsis').value = '';
+
+    if (hubSeleccionadoId === hub.id) poblarEpisodiosDelHub(hub);
+    setStatus(`Episodio ${epNum} (T${seasonNum}) listo en "${hub.title}". Pulsa "Publicar en GitHub".`);
+  }
+
+  function seleccionarHubParaEditar(id) {
+    hubSeleccionadoId = id;
+    const hub = catalogo.hubs.find(h => h.id === id);
+    if (!hub) return;
+
+    document.getElementById('formEditHub').style.display = 'block';
+    document.getElementById('editHubId').value = hub.id;
+    document.getElementById('editHubTitulo').value = hub.title || '';
+    document.getElementById('editHubCategoria').value = (hub.category || 'series').toLowerCase();
+    document.getElementById('editHubPortada').value = hub.poster || '';
+    document.getElementById('editHubSinopsis').value = hub.synopsis || '';
+
+    actualizarVistasPanel();
+    poblarEpisodiosDelHub(hub);
+  }
+
+  function guardarCambiosHub() {
+    const hub = catalogo.hubs.find(h => h.id === hubSeleccionadoId);
+    if (!hub) return;
+    hub.title = document.getElementById('editHubTitulo').value.trim();
+    hub.category = document.getElementById('editHubCategoria').value;
+    hub.poster = limpiarUrl(document.getElementById('editHubPortada').value);
+    hub.synopsis = document.getElementById('editHubSinopsis').value.trim();
+    actualizarVistasPanel();
+    setStatus(`Cambios aplicados a "${hub.title}". Pulsa "Publicar en GitHub".`);
+  }
+
+  function poblarEpisodiosDelHub(hub) {
+    const select = document.getElementById('selectCapituloEdit');
+    select.innerHTML = '<option value="">-- Selecciona un episodio --</option>';
+    document.getElementById('formDetalleCapEdit').style.display = 'none';
+    refCapituloSeleccionado = null;
+
+    (hub.seasons || []).forEach((sec, sIdx) => {
+      (sec.episodes || []).forEach((ep, eIdx) => {
+        const opt = document.createElement('option');
+        opt.value = `${sIdx}:${eIdx}`;
+        opt.textContent = `T${sec.season} · Ep ${ep.episode}: ${ep.title}`;
+        select.appendChild(opt);
+      });
+    });
+  }
+
+  function cargarDatosCapituloSeleccionado() {
+    const val = document.getElementById('selectCapituloEdit').value;
+    if (!val || !hubSeleccionadoId) {
+      document.getElementById('formDetalleCapEdit').style.display = 'none';
+      return;
+    }
+    const [sIdx, eIdx] = val.split(':').map(Number);
+    const hub = catalogo.hubs.find(h => h.id === hubSeleccionadoId);
+    const ep = hub?.seasons?.[sIdx]?.episodes?.[eIdx];
+    if (!ep) return;
+
+    refCapituloSeleccionado = { sIdx, eIdx };
+    document.getElementById('eCapTemp').value = hub.seasons[sIdx].season;
+    document.getElementById('eCapNum').value = ep.episode;
+    document.getElementById('eCapTitulo').value = ep.title || '';
+    document.getElementById('eCapVideoUrl').value = ep.videoUrl || '';
+    document.getElementById('eCapDescarga').value = ep.downloadUrl || '';
+    document.getElementById('eCapSinopsis').value = ep.synopsis || '';
+    document.getElementById('formDetalleCapEdit').style.display = 'block';
+  }
+
+  function actualizarCapituloActual() {
+    if (!refCapituloSeleccionado || !hubSeleccionadoId) return;
+    const hub = catalogo.hubs.find(h => h.id === hubSeleccionadoId);
+    const { sIdx, eIdx } = refCapituloSeleccionado;
+    const ep = hub?.seasons?.[sIdx]?.episodes?.[eIdx];
+    if (!ep) return;
+
+    ep.episode = parseInt(document.getElementById('eCapNum').value, 10) || ep.episode;
+    ep.title = document.getElementById('eCapTitulo').value.trim();
+    ep.videoUrl = normalizarIframe(document.getElementById('eCapVideoUrl').value);
+    ep.downloadUrl = limpiarUrl(document.getElementById('eCapDescarga').value);
+    ep.synopsis = document.getElementById('eCapSinopsis').value.trim();
+
+    poblarEpisodiosDelHub(hub);
+    setStatus('Episodio actualizado. Pulsa "Publicar en GitHub".');
+  }
+
+  function eliminarCapituloActual() {
+    if (!refCapituloSeleccionado || !hubSeleccionadoId) return;
+    const hub = catalogo.hubs.find(h => h.id === hubSeleccionadoId);
+    const { sIdx, eIdx } = refCapituloSeleccionado;
+    hub?.seasons?.[sIdx]?.episodes?.splice(eIdx, 1);
+    poblarEpisodiosDelHub(hub);
+    setStatus('Episodio eliminado. Pulsa "Publicar en GitHub".');
+  }
+
+  function guardarDatosClan() {
+    catalogo.clan = {
+      title: document.getElementById('clanTitle').value.trim(),
+      desc: document.getElementById('clanDesc').value,
+      link: limpiarUrl(document.getElementById('clanLink').value),
+      roster: document.getElementById('clanRoster').value.trim(),
+      video: document.getElementById('clanVideo').value.trim()
     };
+    setStatus('Datos del clan actualizados. Pulsa "Publicar en GitHub".');
+  }
 
-    let hubSeleccionadoId = null;
-    let indexCapituloSeleccionado = null;
-
-    // Generar ID del Hub automáticamente
-    function generarHubId() {
-        const titulo = document.getElementById('hubTitulo').value;
-        const id = titulo.toLowerCase()
-            .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-            .replace(/[^a-z0-9 -]/g, "")
-            .replace(/\s+/g, "-")
-            .replace(/-+/g, "-");
-        document.getElementById('hubId').value = id;
-    }
-
-    // Cargar base de datos al iniciar de forma segura
-    window.onload = function() {
-        const llavesPosibles = ['gc_tv_database', 'golden_crow_db', 'db_hubs'];
-        let encontrado = false;
-
-        for (let llave of llavesPosibles) {
-            const data = localStorage.getItem(llave);
-            if (data) {
-                try {
-                    const parsed = JSON.parse(data);
-                    if (parsed && (parsed.hubs || Array.isArray(parsed))) {
-                        // Compatible por si el formato guardaba array directo o estructura completa
-                        baseDatos.hubs = parsed.hubs || parsed;
-                        baseDatos.capitulos = parsed.capitulos || [];
-                        baseDatos.clan = parsed.clan || {};
-                        baseDatos.redes = parsed.redes || {};
-                        baseDatos.banners = parsed.banners || [];
-                        encontrado = true;
-                        break;
-                    }
-                } catch(e) {
-                    console.log("Error leyendo llave:", llave);
-                }
-            }
-        }
-
-        // Token guardado previamente
-        const tokenGuardado = localStorage.getItem('gc_github_token');
-        if (tokenGuardado) {
-            document.getElementById('githubToken').value = tokenGuardado;
-        }
-
-        actualizarVistasPanel();
+  function guardarRedesSociales() {
+    catalogo.social = {
+      whatsapp: limpiarUrl(document.getElementById('socialWhatsapp').value),
+      telegram: limpiarUrl(document.getElementById('socialTelegram').value),
+      youtube: limpiarUrl(document.getElementById('socialYoutube').value),
+      facebook: limpiarUrl(document.getElementById('socialFacebook').value)
     };
+    setStatus('Redes sociales actualizadas. Pulsa "Publicar en GitHub".');
+  }
 
-    function cargarDatosBase() {
-        const token = document.getElementById('githubToken').value.trim();
-        if(token) {
-            localStorage.setItem('gc_github_token', token);
-        }
-        alert("¡Datos y Token sincronizados correctamente!");
-        actualizarVistasPanel();
+  function agregarBanner() {
+    const name = document.getElementById('bannerNombre').value.trim();
+    const image = limpiarUrl(document.getElementById('bannerImagen').value);
+    const url = limpiarUrl(document.getElementById('bannerDestino').value);
+    if (!image) {
+      setStatus('Agrega la URL de imagen o GIF del banner.', true);
+      return;
     }
+    catalogo.banners.push({ name, image, url });
+    document.getElementById('bannerNombre').value = '';
+    document.getElementById('bannerImagen').value = '';
+    document.getElementById('bannerDestino').value = '';
+    setStatus('Banner agregado. Pulsa "Publicar en GitHub".');
+  }
 
-    function guardarYNotificar() {
-        localStorage.setItem('gc_tv_database', JSON.stringify(baseDatos));
-        actualizarVistasPanel();
-    }
-
-    function actualizarVistasPanel() {
-        // 1. Llenar Select de Hub Destino (Sección 2)
-        const selectHub = document.getElementById('selectHubDestino');
-        if (selectHub) {
-            selectHub.innerHTML = '<option value="">-- Selecciona un Hub --</option>';
-            baseDatos.hubs.forEach(h => {
-                const opt = document.createElement('option');
-                opt.value = h.id;
-                opt.textContent = `${h.titulo} (${h.categoria || 'General'})`;
-                selectHub.appendChild(opt);
-            });
-        }
-
-        // 2. Llenar Grilla de Hubs (Sección 3)
-        const grid = document.getElementById('gridHubsEdit');
-        if (grid) {
-            grid.innerHTML = '';
-            if (baseDatos.hubs.length === 0) {
-                grid.innerHTML = '<p style="color: #777; font-size: 12px; grid-column: span 3;">No hay hubs registrados aún.</p>';
-                return;
-            }
-            baseDatos.hubs.forEach(h => {
-                const div = document.createElement('div');
-                div.className = `hub-thumb ${hubSeleccionadoId === h.id ? 'active' : ''}`;
-                div.onclick = () => seleccionarHubParaEditar(h.id);
-                div.innerHTML = `
-                    <img src="${h.portada || 'https://via.placeholder.com/100x120?text=No+Img'}" alt="cover">
-                    <p>${h.titulo}</p>
-                `;
-                grid.appendChild(div);
-            });
-        }
-    }
-
-    // Guardar Nuevo Hub (Sección 1)
-    function guardarNuevoHub() {
-        const id = document.getElementById('hubId').value.trim();
-        const titulo = document.getElementById('hubTitulo').value.trim();
-        const categoria = document.getElementById('hubCategoria').value;
-        const portada = document.getElementById('hubPortada').value.trim();
-        const sinopsis = document.getElementById('hubSinopsis').value.trim();
-
-        if (!id || !titulo) {
-            alert("Por favor pon un título al Hub.");
-            return;
-        }
-
-        const existe = baseDatos.hubs.find(h => h.id === id);
-        if (existe) {
-            alert("Ya existe un Hub con este ID.");
-            return;
-        }
-
-        baseDatos.hubs.push({ id, titulo, categoria, portada, sinopsis });
-        guardarYNotificar();
-        alert("¡Hub guardado exitosamente!");
-
-        document.getElementById('hubId').value = '';
-        document.getElementById('hubTitulo').value = '';
-        document.getElementById('hubPortada').value = '';
-        document.getElementById('hubSinopsis').value = '';
-    }
-
-    // Guardar Capítulo (Sección 2)
-    function guardarCapitulo() {
-        const hubId = document.getElementById('selectHubDestino').value;
-        const temporada = parseInt(document.getElementById('capTemporada').value) || 1;
-        const capitulo = parseInt(document.getElementById('capNumero').value) || 1;
-        const banner = document.getElementById('capBanner').value.trim();
-        const titulo = document.getElementById('capTitulo').value.trim();
-        const iframe = document.getElementById('capIframe').value.trim();
-        const descarga = document.getElementById('capDescarga').value.trim();
-        const sinopsis = document.getElementById('capSinopsis').value.trim();
-
-        if (!hubId) {
-            alert("Selecciona un Hub Destino.");
-            return;
-        }
-
-        baseDatos.capitulos.push({
-            hubId,
-            temporada,
-            capitulo,
-            banner,
-            titulo: titulo || `Capítulo ${capitulo}`,
-            iframe,
-            descarga,
-            sinopsis
-        });
-
-        guardarYNotificar();
-        alert(`¡Capítulo ${capitulo} guardado con éxito!`);
-
-        document.getElementById('capNumero').value = capitulo + 1;
-        document.getElementById('capTitulo').value = '';
-        document.getElementById('capIframe').value = '';
-        document.getElementById('capSinopsis').value = '';
-    }
-
-    // Seleccionar Hub en Sección 3
-    function seleccionarHubParaEditar(id) {
-        hubSeleccionadoId = id;
-        const hub = baseDatos.hubs.find(h => h.id === id);
-        if (!hub) return;
-
-        document.getElementById('formEditHub').style.display = 'block';
-        document.getElementById('editHubId').value = hub.id;
-        document.getElementById('editHubTitulo').value = hub.titulo || '';
-        document.getElementById('editHubCategoria').value = hub.categoria || 'Anime';
-        document.getElementById('editHubPortada').value = hub.portada || '';
-        document.getElementById('editHubSinopsis').value = hub.sinopsis || '';
-
-        actualizarVistasPanel();
-        poblarCapitulosDelHub(id);
-    }
-
-    // Guardar cambios generales del Hub
-    function guardarCambiosHub() {
-        const hub = baseDatos.hubs.find(h => h.id === hubSeleccionadoId);
-        if (hub) {
-            hub.titulo = document.getElementById('editHubTitulo').value.trim();
-            hub.categoria = document.getElementById('editHubCategoria').value;
-            hub.portada = document.getElementById('editHubPortada').value.trim();
-            hub.sinopsis = document.getElementById('editHubSinopsis').value.trim();
-
-            guardarYNotificar();
-            alert("¡Cambios del Hub guardados!");
-        }
-    }
-
-    // Poblar desplegable de capítulos del Hub seleccionado
-    function poblarCapitulosDelHub(hubId) {
-        const select = document.getElementById('selectCapituloEdit');
-        select.innerHTML = '<option value="">-- Selecciona un capítulo --</option>';
-        document.getElementById('formDetalleCapEdit').style.display = 'none';
-
-        baseDatos.capitulos.forEach((cap, index) => {
-            if (cap.hubId === hubId) {
-                const opt = document.createElement('option');
-                opt.value = index;
-                opt.textContent = `T${cap.temporada || 1} : Cap ${cap.capitulo || 1} - ${cap.titulo}`;
-                select.appendChild(opt);
-            }
-        });
-    }
-
-    // Cargar datos en el formulario del capítulo seleccionado
-    function cargarDatosCapituloSeleccionado() {
-        const index = document.getElementById('selectCapituloEdit').value;
-        if (index === "") {
-            document.getElementById('formDetalleCapEdit').style.display = 'none';
-            indexCapituloSeleccionado = null;
-            return;
-        }
-
-        indexCapituloSeleccionado = parseInt(index);
-        const cap = baseDatos.capitulos[indexCapituloSeleccionado];
-
-        if (cap) {
-            document.getElementById('eCapTemp').value = cap.temporada || 1;
-            document.getElementById('eCapNum').value = cap.capitulo || 1;
-            document.getElementById('eCapTitulo').value = cap.titulo || '';
-            document.getElementById('eCapIframe').value = cap.iframe || '';
-            document.getElementById('eCapDescarga').value = cap.descarga || '';
-            document.getElementById('eCapSinopsis').value = cap.sinopsis || '';
-
-            document.getElementById('formDetalleCapEdit').style.display = 'block';
-        }
-    }
-
-    // Actualizar Capítulo
-    function actualizarCapituloActual() {
-        if (indexCapituloSeleccionado === null) return;
-
-        const cap = baseDatos.capitulos[indexCapituloSeleccionado];
-        cap.temporada = parseInt(document.getElementById('eCapTemp').value) || 1;
-        cap.capitulo = parseInt(document.getElementById('eCapNum').value) || 1;
-        cap.titulo = document.getElementById('eCapTitulo').value.trim();
-        cap.iframe = document.getElementById('eCapIframe').value.trim();
-        cap.descarga = document.getElementById('eCapDescarga').value.trim();
-        cap.sinopsis = document.getElementById('eCapSinopsis').value.trim();
-
-        guardarYNotificar();
-        alert("¡Capítulo actualizado con éxito!");
-        poblarCapitulosDelHub(hubSeleccionadoId);
-    }
-
-    // Eliminar Capítulo
-    function eliminarCapituloActual() {
-        if (indexCapituloSeleccionado === null) return;
-
-        if (confirm("¿Seguro que deseas eliminar este capítulo?")) {
-            baseDatos.capitulos.splice(indexCapituloSeleccionado, 1);
-            guardarYNotificar();
-            alert("Capítulo eliminado.");
-            poblarCapitulosDelHub(hubSeleccionadoId);
-        }
-    }
-
-    // Sección 4: Clan
-    function guardarDatosClan() {
-        baseDatos.clan = {
-            anuncio: document.getElementById('clanAnuncio').value.trim(),
-            requisitos: document.getElementById('clanRequisitos').value.trim(),
-            linkSocial: document.getElementById('clanLinkSocial').value.trim(),
-            roster: document.getElementById('clanRoster').value.trim(),
-            video: document.getElementById('clanVideo').value.trim()
-        };
-        guardarYNotificar();
-        alert("¡Datos del clan guardados!");
-    }
-
-    // Sección 5: Redes
-    function guardarRedesSociales() {
-        baseDatos.redes = {
-            whatsapp: document.getElementById('socialWhatsapp').value.trim(),
-            telegram: document.getElementById('socialTelegram').value.trim(),
-            youtube: document.getElementById('socialYoutube').value.trim(),
-            facebook: document.getElementById('socialFacebook').value.trim(),
-            instagram: document.getElementById('socialInstagram').value.trim(),
-            tiktok: document.getElementById('socialTiktok').value.trim()
-        };
-        guardarYNotificar();
-        alert("¡Redes sociales guardadas!");
-    }
-
-    // Sección 6: Banners
-    function guardarBanner() {
-        const tipo = document.getElementById('bannerTipo').value;
-        const nombre = document.getElementById('bannerNombre').value.trim();
-        const imagen = document.getElementById('bannerImagen').value.trim();
-        const destino = document.getElementById('bannerDestino').value.trim();
-
-        baseDatos.banners.push({ tipo, nombre, imagen, destino });
-        guardarYNotificar();
-        alert("¡Banner registrado!");
-    }
+  window.onload = function() {
+    const guardado = localStorage.getItem('gc_github_token');
+    if (guardado) document.getElementById('githubToken').value = guardado;
+  };
 </script>
-
 </body>
 </html>
