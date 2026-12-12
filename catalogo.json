@@ -105,6 +105,13 @@
               "videoUrl": "<iframe src=\"https://streamtape.com/e/JDrXlr6Gx9ir2o/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
               "downloadUrl": "",
               "synopsis": "Después de que Rick, Morty y Summer congelan el tiempo para limpiar el desastre de una fiesta, el flujo temporal se fractura y crea líneas de tiempo inestables que amenazan con destruir la realidad."
+            },
+            {
+              "episode": 2,
+              "title": "Mortynight Run",
+              "videoUrl": "<iframe src=\"https://streamtape.com/e/Aqa7vRJ3A4HXRPw/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
+              "downloadUrl": "",
+              "synopsis": "Morty intenta salvar a una criatura gaseosa con conciencia propia que está a punto de ser ejecutada, mientras Rick y Jerry pasan un rato en una guardería interdimensional para Jerrys."
             }
           ]
         }
