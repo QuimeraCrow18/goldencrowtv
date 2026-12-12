@@ -161,6 +161,13 @@
               "videoUrl": "<iframe src=\"https://streamtape.com/e/jYwzrJAVlRFzlLD/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
               "downloadUrl": "https://streamtape.com/v/jYwzrJAVlRFzlLD/S02E09.mkv.mp4#",
               "synopsis": "Rick y Morty aterrizan en un planeta donde se celebra una purga anual violenta y Morty se ve arrastrado a una lucha por sobrevivir junto a una habitante local."
+            },
+            {
+              "episode": 10,
+              "title": "The Wedding Squanchers",
+              "videoUrl": "<iframe src=\"https://streamtape.com/e/39jvyQZmxjUdyBj/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
+              "downloadUrl": "https://streamtape.com/v/39jvyQZmxjUdyBj/S02E10.mkv.mp4#",
+              "synopsis": "Toda la familia viaja a una boda intergaláctica muy importante, pero la celebración se sale de control cuando la Federación Galáctica interviene y cambia el rumbo de Rick y los suyos."
             }
           ]
         }
