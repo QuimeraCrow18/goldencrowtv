@@ -94,6 +94,19 @@
               "synopsis": "Beth y Jerry se van en un crucero de realidad simulada para parejas, mientras Rick y Summer organizan una fiesta masiva en la casa que se sale completamente de control."
             }
           ]
+        },
+        {
+          "season": 2,
+          "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6YnrHHvc-_QwCS0SXaeJWHM6APw2qowqRNL-dBu0Oig&s=10",
+          "episodes": [
+            {
+              "episode": 1,
+              "title": "A Rickle in Time",
+              "videoUrl": "<iframe src=\"https://streamtape.com/e/JDrXlr6Gx9ir2o/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
+              "downloadUrl": "",
+              "synopsis": "Después de que Rick, Morty y Summer congelan el tiempo para limpiar el desastre de una fiesta, el flujo temporal se fractura y crea líneas de tiempo inestables que amenazan con destruir la realidad."
+            }
+          ]
         }
       ]
     },
