@@ -170,6 +170,19 @@
               "synopsis": "Toda la familia viaja a una boda intergaláctica muy importante, pero la celebración se sale de control cuando la Federación Galáctica interviene y cambia el rumbo de Rick y los suyos."
             }
           ]
+        },
+        {
+          "season": 3,
+          "image": "https://i.pinimg.com/736x/1d/34/40/1d3440b88ae169ae134643005e5215de.jpg",
+          "episodes": [
+            {
+              "episode": 11,
+              "title": "The Rickshank Rickdemption",
+              "videoUrl": "<iframe src=\"https://streamtape.com/e/Xk8YBjPwMjCDlxJ/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
+              "downloadUrl": "https://streamtape.com/v/Xk8YBjPwMjCDlxJ/S03_E_01.mkv.mp4#",
+              "synopsis": "Rick sigue prisionero de la Federación Galáctica mientras Morty y Summer intentan recuperarlo, desatando un plan maestro dentro de la mente de Rick que sacude por completo el equilibrio del universo.\n\nEpisodio 2"
+            }
+          ]
         }
       ]
     },
