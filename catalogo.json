@@ -112,6 +112,20 @@
               "videoUrl": "<iframe src=\"https://streamtape.com/e/Aqa7vRJ3A4HXRPw/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
               "downloadUrl": "",
               "synopsis": "Morty intenta salvar a una criatura gaseosa con conciencia propia que está a punto de ser ejecutada, mientras Rick y Jerry pasan un rato en una guardería interdimensional para Jerrys."
+            },
+            {
+              "episode": 3,
+              "title": "Auto Erotic Assimilation",
+              "videoUrl": "<iframe src=\"https://streamtape.com/e/KQ1Zp8p8dGt0qe7/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
+              "downloadUrl": "",
+              "synopsis": "La familia se topa con una nave estrellada y Rick se reencuentra con Unity, una mente colmena con la que tuvo un pasado, desencadenando conflictos emocionales y caos en el planeta."
+            },
+            {
+              "episode": 4,
+              "title": "Episodio 4",
+              "videoUrl": "",
+              "downloadUrl": "",
+              "synopsis": ""
             }
           ]
         }
