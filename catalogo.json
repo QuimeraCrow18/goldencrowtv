@@ -176,11 +176,18 @@
           "image": "https://i.pinimg.com/736x/1d/34/40/1d3440b88ae169ae134643005e5215de.jpg",
           "episodes": [
             {
-              "episode": 11,
+              "episode": 1,
               "title": "The Rickshank Rickdemption",
               "videoUrl": "<iframe src=\"https://streamtape.com/e/Xk8YBjPwMjCDlxJ/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
               "downloadUrl": "https://streamtape.com/v/Xk8YBjPwMjCDlxJ/S03_E_01.mkv.mp4#",
               "synopsis": "Rick sigue prisionero de la Federación Galáctica mientras Morty y Summer intentan recuperarlo, desatando un plan maestro dentro de la mente de Rick que sacude por completo el equilibrio del universo.\n\nEpisodio 2"
+            },
+            {
+              "episode": 2,
+              "title": "Rickmancing the Stone",
+              "videoUrl": "<iframe src=\"https://streamtape.com/e/O64DdJl8BzummG/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
+              "downloadUrl": "https://streamtape.com/v/O64DdJl8BzummG/S03_E_02.mkv.mp4#",
+              "synopsis": "En un páramo postapocalíptico con vibras de Mad Max, Rick, Morty y Summer buscan un mineral clave mientras lidian con la dura separación de Beth y Jerry."
             }
           ]
         }
