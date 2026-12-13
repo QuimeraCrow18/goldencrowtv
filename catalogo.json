@@ -223,6 +223,13 @@
               "videoUrl": "<iframe src=\"https://streamtape.com/e/3kjdaB6LA4I6ZV/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
               "downloadUrl": "https://streamtape.com/v/3kjdaB6LA4I6ZV/S03_E_08.mkv.mp4#",
               "synopsis": "Rick muestra a Morty una bóveda llena de recuerdos borrados que resultan demasiado perturbadores o absurdos para conservarse en su mente."
+            },
+            {
+              "episode": 9,
+              "title": "The ABC's of Beth",
+              "videoUrl": "<iframe src=\"https://streamtape.com/e/rBJOLVjK2XUbB3X/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
+              "downloadUrl": "https://streamtape.com/v/rBJOLVjK2XUbB3X/S03_E_09.mkv.mp4#",
+              "synopsis": "Rick y Beth viajan a Froopyland, un mundo infantil que Rick creó para ella cuando era niña y que esconde secretos inquietantes sobre su pasado."
             }
           ]
         }
