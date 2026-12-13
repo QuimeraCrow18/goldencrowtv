@@ -188,6 +188,20 @@
               "videoUrl": "<iframe src=\"https://streamtape.com/e/O64DdJl8BzummG/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
               "downloadUrl": "https://streamtape.com/v/O64DdJl8BzummG/S03_E_02.mkv.mp4#",
               "synopsis": "En un páramo postapocalíptico con vibras de Mad Max, Rick, Morty y Summer buscan un mineral clave mientras lidian con la dura separación de Beth y Jerry."
+            },
+            {
+              "episode": 3,
+              "title": "Pickle Rick",
+              "videoUrl": "<iframe src=\"https://streamtape.com/e/34bw28yO3qfdVy0/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
+              "downloadUrl": "https://streamtape.com/v/34bw28yO3qfdVy0/S03_E_03.mkv.mp4#",
+              "synopsis": "Para evitar ir a terapia familiar, Rick se convierte en un pepinillo y termina metido en una serie de combates mortales en las alcantarillas y en una embajada fuertemente custodiada."
+            },
+            {
+              "episode": 4,
+              "title": "Vindicators 3: The Return of Worldender",
+              "videoUrl": "<iframe src=\"https://streamtape.com/e/3BxrzAkoVDIa34/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
+              "downloadUrl": "https://streamtape.com/v/3BxrzAkoVDIa34/S03_E_04.mkv.mp4#",
+              "synopsis": "Rick y Morty son llamados para ayudar a un grupo de superhéroes intergalácticos llamados los Vindicators, pero la misión se vuelve un juego mortal por culpa de una borrachera de Rick."
             }
           ]
         }
