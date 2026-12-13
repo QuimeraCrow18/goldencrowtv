@@ -205,10 +205,24 @@
             },
             {
               "episode": 5,
-              "title": "Rest and Ricklaxation",
+              "title": "The Whirly Dirly Conspiracy",
               "videoUrl": "<iframe src=\"https://streamtape.com/e/bR1g4veqA8FPXRD/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
               "downloadUrl": "https://streamtape.com/v/bR1g4veqA8FPXRD/S03_E_05.mkv.mp4#",
+              "synopsis": "Rick lleva a Jerry a un parque de diversiones donde no se puede morir para intentar arreglar su relación, pero una vieja enemistad de Rick complica todo"
+            },
+            {
+              "episode": 6,
+              "title": "Rest and Ricklaxation",
+              "videoUrl": "<iframe src=\"https://streamtape.com/e/parvgXmZKVUrme9/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
+              "downloadUrl": "https://streamtape.com/v/parvgXmZKVUrme9/S03_E_06.mkv.mp4#",
               "synopsis": "Tras una aventura agotadora, Rick y Morty visitan un spa alienígena que elimina su toxicidad y estrés, liberando versiones purificadas y peligrosas de sí mismos."
+            },
+            {
+              "episode": 8,
+              "title": "Morty's Mind Blowers",
+              "videoUrl": "<iframe src=\"https://streamtape.com/e/3kjdaB6LA4I6ZV/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
+              "downloadUrl": "https://streamtape.com/v/3kjdaB6LA4I6ZV/S03_E_08.mkv.mp4#",
+              "synopsis": "Rick muestra a Morty una bóveda llena de recuerdos borrados que resultan demasiado perturbadores o absurdos para conservarse en su mente."
             }
           ]
         }
