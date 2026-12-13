@@ -202,6 +202,13 @@
               "videoUrl": "<iframe src=\"https://streamtape.com/e/3BxrzAkoVDIa34/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
               "downloadUrl": "https://streamtape.com/v/3BxrzAkoVDIa34/S03_E_04.mkv.mp4#",
               "synopsis": "Rick y Morty son llamados para ayudar a un grupo de superhéroes intergalácticos llamados los Vindicators, pero la misión se vuelve un juego mortal por culpa de una borrachera de Rick."
+            },
+            {
+              "episode": 5,
+              "title": "Rest and Ricklaxation",
+              "videoUrl": "<iframe src=\"https://streamtape.com/e/bR1g4veqA8FPXRD/\" width=\"800\" height=\"600\" allowfullscreen allowtransparency allow=\"autoplay\" scrolling=\"no\" frameborder=\"0\"></iframe>",
+              "downloadUrl": "https://streamtape.com/v/bR1g4veqA8FPXRD/S03_E_05.mkv.mp4#",
+              "synopsis": "Tras una aventura agotadora, Rick y Morty visitan un spa alienígena que elimina su toxicidad y estrés, liberando versiones purificadas y peligrosas de sí mismos."
             }
           ]
         }
